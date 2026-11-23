@@ -8,6 +8,7 @@
 - `1a-zbiory-i-przedzialy.html`, `1a-dzialania-na-przedzialach.html`, `1a-nierownosci.html` – tematy 1–5 (pisane ręcznie).
 - Pozostałe `1a-*.html` – tematy 6–12 (przekształcenia algebraiczne, wzory skróconego mnożenia, wartość bezwzględna, powtórka). Składa je skrypt `_materialy-nauczycielskie/narzedzia/mt-1a/build.py` – poprawki najlepiej wprowadzać tam i budować od nowa.
 - `prostopadlosc-rownoleglosc.html` – **Warunek prostopadłości i równoległości wektorów** (teoria, przykłady, interaktywny kalkulator, zadania z rozwiązaniami).
+- `wektory-karta-wzorow.html` – **Karta wzorów działu Wektory**: 11 kart z przykładami; tryb tablicy (jedna karta na cały ekran, strzałki / pilot, pełny ekran), A−/A+, jasne i ciemne tło, wydruk na jednej kartce A4.
 - `powtorka.html` – **Opracowanie całego działu przed pracą klasową** (wymagania z checklistą, teoria z rysunkami, zadania z parametrem, dowody, ściąga, próbny sprawdzian, generator zadań).
 
 ## Publikacja na GitHub Pages

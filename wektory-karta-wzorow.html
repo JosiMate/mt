@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wektory – karta wzorów</title>
+<meta name="description" content="Matematyka techniczna, dział Wektory: karta wzorów do wyświetlenia na tablicy i do wydruku — wszystkie wzory z przykładami.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --text:#1d2330; --muted:#5b6475; --line:#dde1e8;
+    --accent:#2563eb; --accent-soft:#e8efff; --a:#2563eb; --b:#dc2626; --c:#15803d;
+    --przyklad:#f4f6fa; --skala:1;
+  }
+  :root[data-motyw="ciemny"]{
+    --bg:#12151b; --card:#1b1f27; --text:#e6e9ef; --muted:#9aa3b2; --line:#2c323d;
+    --accent:#7aa2ff; --accent-soft:#1e2a44; --a:#7aa2ff; --b:#ff7a7a; --c:#4ade80;
+    --przyklad:#232833;
+  }
+  *{box-sizing:border-box}
+  html{font-size:calc(17px * var(--skala))}
+  body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent)}
+  header{background:var(--accent);color:#fff;padding:1.4rem 1rem}
+  :root[data-motyw="ciemny"] header{background:#1e3a8a}
+  header .wrap{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:flex-end;justify-content:space-between}
+  header p{margin:.1rem 0;opacity:.92}
+  header a{color:#fff}
+  header h1{margin:.2rem 0;font-size:1.9rem;line-height:1.2}
+  .narzedzia{display:flex;flex-wrap:wrap;gap:.4rem}
+  .narzedzia button{font:inherit;font-size:.85rem;font-weight:600;padding:.4rem .8rem;border-radius:8px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff}
+  .narzedzia button:hover{background:rgba(255,255,255,.28)}
+  main{max-width:1200px;margin:auto;padding:1rem}
+  .podpowiedz{color:var(--muted);font-size:.9rem;margin:.2rem 0 1rem}
+  .karty{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:1rem}
+  .karta{min-width:0;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;
+    padding:.9rem 1.1rem 1rem;cursor:zoom-in;position:relative;display:flex;flex-direction:column}
+  .karta:hover{border-color:var(--accent)}
+  .karta:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .karta h2{margin:0 0 .5rem;font-size:1.15rem;line-height:1.25;padding-right:2rem}
+  .karta .nr{position:absolute;top:.7rem;right:.9rem;font-weight:700;color:var(--accent);font-size:.95rem}
+  .wzor{font-size:1.15rem;margin:.2rem 0;overflow-x:auto;overflow-y:hidden}
+  .wzor .katex-display{margin:.35rem 0}
+  .wzor.dluga{font-size:.98rem}
+  .karta p{margin:.35rem 0}
+  .przyklad{background:var(--przyklad);border-radius:6px;padding:.45rem .7rem;margin-top:auto;font-size:.95rem}
+  .przyklad b{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;display:block}
+  .uwaga{color:var(--b);font-size:.9rem}
+  /* tylko rysunki — KaTeX też używa <svg> (strzałki, pierwiastki) i nie wolno ich ruszać */
+  .karta svg.rys{display:block;margin:.3rem auto;max-width:100%;height:auto}
+  svg.rys .siatka{stroke:var(--line);stroke-width:1}
+  svg.rys .wa{stroke:var(--a);fill:var(--a)}
+  svg.rys .wb{stroke:var(--b);fill:var(--b)}
+  svg.rys .wc{stroke:var(--c);fill:var(--c)}
+  svg.rys .lin{fill:none;stroke-width:3}
+  svg.rys .przer{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+  svg.rys text{fill:var(--text);font:italic 15px system-ui,sans-serif}
+  svg.rys .pkt{fill:var(--text)}
+  footer{padding:1.5rem 1rem;color:var(--muted);font-size:.9rem;text-align:center}
+
+  /* ── tryb tablicy: jedna karta na cały ekran ── */
+  #tablica{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
+  #tablica.otwarta{display:flex}
+  #tablica .pasek{display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border-bottom:1px solid var(--line);background:var(--card)}
+  #tablica .pasek .tytul{flex:1;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #tablica .pasek button{font:inherit;font-size:.95rem;font-weight:600;padding:.4rem .9rem;border-radius:8px;cursor:pointer;
+    border:1px solid var(--line);background:var(--bg);color:var(--text)}
+  #tablica .pasek button:hover{border-color:var(--accent)}
+  #tablica .licznik{color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.5rem;text-align:center}
+  #tablica .scena{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:2vh 3vw}
+  #tablica .karta{cursor:default;font-size:2.1rem;width:min(1100px,100%);max-height:100%;overflow:auto;padding:2rem 2.6rem;border-top-width:10px}
+  #tablica .karta h2{font-size:2.6rem;margin-bottom:1rem}
+  #tablica .karta .nr{font-size:1.6rem;top:1.2rem;right:1.6rem}
+  #tablica .wzor{font-size:2.6rem}
+  #tablica .przyklad{font-size:1.9rem;padding:.8rem 1.2rem;margin-top:1rem}
+  #tablica .przyklad b{font-size:1.1rem}
+  #tablica .uwaga{font-size:1.7rem}
+  #tablica .karta svg.rys{width:auto;max-height:34vh}
+  @media (max-width:700px){
+    #tablica .karta{font-size:1.2rem;padding:1rem 1.2rem}
+    #tablica .karta h2{font-size:1.5rem}
+    #tablica .wzor{font-size:1.4rem}
+    #tablica .przyklad{font-size:1.1rem}
+    #tablica .pasek button{padding:.35rem .6rem}
+    .opis-btn{display:none}
+  }
+
+  @media print{
+    html{font-size:10.6px!important}   /* A−/A+ ustawia --skala w stylu elementu — wydruk ma własną wielkość */
+    header .narzedzia,.podpowiedz,footer,#tablica{display:none!important}
+    header{background:none!important;color:#000;padding:0 0 .3rem}
+    header a{color:#000}
+    header h1{font-size:1.5rem}
+    body{background:#fff}
+    main{padding:0;max-width:none}
+    .karty{display:block;columns:3;column-gap:.45rem}
+    .karta{break-inside:avoid;display:block;margin:0 0 .45rem;border-top-width:3px;padding:.35rem .55rem}
+    .karta svg.rys{max-height:70px}
+    .przyklad{margin-top:.3rem}
+    @page{size:A4;margin:8mm}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div>
+    <p><a href="matematyka-techniczna.html">← Matematyka techniczna</a> · Dział: Wektory</p>
+    <h1>Karta wzorów — wektory</h1>
+  </div>
+  <div class="narzedzia">
+    <button type="button" id="btn-tablica" title="Jedna karta na cały ekran (klawisz T)">▶ Tryb tablicy</button>
+    <button type="button" id="btn-mniej" title="Mniejsze litery (klawisz −)">A−</button>
+    <button type="button" id="btn-wiecej" title="Większe litery (klawisz +)">A+</button>
+    <button type="button" id="btn-motyw" title="Jasne albo ciemne tło">Tło</button>
+    <button type="button" id="btn-druk" title="Wydruk na jednej kartce A4">⎙ Drukuj</button>
+  </div>
+</div></header>
+
+<main>
+<p class="podpowiedz">Kliknij kartę, żeby wyświetlić ją na całym ekranie. W trybie tablicy: strzałki ← → (albo pilot do prezentacji)
+zmieniają kartę, <kbd>F</kbd> — pełny ekran, <kbd>Esc</kbd> — powrót. Pełne opracowanie z zadaniami jest w
+<a href="powtorka.html">powtórce działu</a>.</p>
+
+<div class="karty" id="karty">
+
+  <article class="karta" tabindex="0">
+    <span class="nr">1</span>
+    <h2>Wektor z dwóch punktów</h2>
+    <div class="wzor">$$\overrightarrow{AB}=[\,x_B-x_A,\ \ y_B-y_A\,]$$</div>
+    <p><strong>Koniec minus początek.</strong> Współrzędne wektora — w nawiasie kwadratowym, punktu — w okrągłym.</p>
+    <svg class="rys" viewBox="0 0 200 120" width="200" height="120" aria-label="Wektor AB od punktu A(1,2) do B(4,6) na siatce">
+      <g class="siatka"><path d="M10 10V110M30 10V110M50 10V110M70 10V110M90 10V110M110 10V110M130 10V110M150 10V110M170 10V110M190 10V110M10 10H190M10 30H190M10 50H190M10 70H190M10 90H190M10 110H190"/></g>
+      <line class="przer" x1="50" y1="90" x2="110" y2="90"/><line class="przer" x1="110" y1="90" x2="110" y2="10"/>
+      <line class="wa lin" x1="50" y1="90" x2="105" y2="17"/><path class="wa" d="M110 10 L98 18 L108 24 Z"/>
+      <circle class="pkt" cx="50" cy="90" r="4"/><text x="34" y="106">A</text><text x="116" y="22">B</text>
+      <text x="70" y="106" style="font-style:normal;font-size:13px">3</text><text x="116" y="56" style="font-style:normal;font-size:13px">4</text>
+    </svg>
+    <div class="przyklad"><b>Przykład</b>\(A(1,2),\ B(4,6)\): \(\ \overrightarrow{AB}=[4-1,\ 6-2]=[3,\ 4]\)</div>
+  </article>
+
+  <article class="karta" tabindex="0">
+    <span class="nr">2</span>
+    <h2>Brakujący koniec albo początek</h2>
+    <div class="wzor">$$B=A+\overrightarrow{AB}$$</div>
+    <div class="wzor">$$A=B-\overrightarrow{AB}$$</div>
+    <p>Do współrzędnych punktu dodajesz (albo odejmujesz) współrzędne wektora.</p>
+    <div class="przyklad"><b>Przykład</b>\(A(1,-2),\ \overrightarrow{AB}=[4,\ 3]\): \(\ B=(1+4,\ -2+3)=(5,\ 1)\)</div>
+  </article>
+
+  <article class="karta" tabindex="0">
+    <span class="nr">3</span>
+    <h2>Długość wektora</h2>
+    <div class="wzor">$$|\vec a|=\sqrt{a_x^2+a_y^2}$$</div>
+    <div class="wzor dluga">$$|\overrightarrow{AB}|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$$</div>
+    <p>To twierdzenie Pitagorasa: współrzędne są przyprostokątnymi.</p>
+    <p class="uwaga">\((-4)^2=16\), a \(\sqrt{9+16}\neq3+4\).</p>
+    <div class="przyklad"><b>Przykład</b>\(|[3,-4]|=\sqrt{9+16}=5\), &nbsp; \(|[2,-6]|=\sqrt{40}=2\sqrt{10}\)</div>
+  </article>
+
+  <article class="karta" tabindex="0">
+    <span class="nr">4</span>
+    <h2>Wektory równe i przeciwne</h2>
+    <div class="wzor">$$\vec a=\vec b\iff a_x=b_x\ \text{ i }\ a_y=b_y$$</div>
+    <div class="wzor">$$-\vec a=[-a_x,\ -a_y]$$</div>
+    <div class="wzor">$$\overrightarrow{BA}=-\overrightarrow{AB}$$</div>
+    <p>Równe — ten sam kierunek, zwrot i długość. Przeciwny — ten sam kierunek i długość, <strong>przeciwny zwrot</strong>.</p>
+    <div class="przyklad"><b>Przykład</b>\([2m+1,\ 4]=[7,\ n-1]\Rightarrow m=3,\ n=5\)</div>
+  </article>
+
+  <article class="karta" tabindex="0">
+    <span class="nr">5</span>
+    <h2>Suma i różnica</h2>
+    <div class="wzor">$$\vec a\pm\vec b=[\,a_x\pm b_x,\ \ a_y\pm b_y\,]$$</div>
+    <svg class="rys" viewBox="0 0 220 110" width="220" height="110" aria-label="Reguła równoległoboku: suma wektorów a i b to przekątna">
+      <line class="przer" x1="140" y1="95" x2="190" y2="25"/><line class="przer" x1="60" y1="25" x2="190" y2="25"/>
+      <line class="wa lin" x1="10" y1="95" x2="132" y2="95"/><path class="wa" d="M140 95 L128 89 L128 101 Z"/>
+      <line class="wb lin" x1="10" y1="95" x2="55" y2="32"/><path class="wb" d="M60 25 L48 31 L58 38 Z"/>
+      <line class="wc lin" x1="10" y1="95" x2="183" y2="30"/><path class="wc" d="M190 25 L176 26 L181 38 Z"/>
+      <text x="70" y="110">a</text><text x="16" y="56">b</text><text x="104" y="56">a + b</text>
+    </svg>
+    <p>Rysunek: <strong>reguła równoległoboku</strong> (wspólny początek) albo <strong>trójkąta</strong> (\(\vec b\) od końca \(\vec a\)).</p>
+    <div class="przyklad"><b>Przykład</b>\([2,-1]+[-3,4]=[-1,\ 3]\), &nbsp; \([2,-1]-[-3,4]=[5,\ -5]\)</div>
+  </article>
+
+  <article class="karta" tabindex="0">
+    <span class="nr">6</span>
+    <h2>Mnożenie wektora przez liczbę</h2>
+    <div class="wzor">$$k\cdot\vec a=[\,k a_x,\ \ k a_y\,]$$</div>
+    <div class="wzor">$$|k\vec a|=|k|\cdot|\vec a|$$</div>
+    <p>\(k>0\) — ten sam zwrot, \(k<0\) — zwrot przeciwny. Kierunek się nie zmienia.</p>
+    <div class="przyklad"><b>Przykład</b>\(3\cdot[2,-1]=[6,\ -3]\), &nbsp; \(-2\cdot[2,-3]=[-4,\ 6]\)</div>
+  </article>
+
+  <article class="karta" tabindex="0">
+    <span class="nr">7</span>
+    <h2>Reguła łańcucha</h2>
+    <div class="wzor">$$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$$</div>
+    <p>Koniec pierwszego wektora = początek drugiego. W równoległoboku \(ABCD\):</p>
+    <div class="wzor">$$\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$$</div>
+    <div class="wzor">$$\overrightarrow{AB}-\overrightarrow{AD}=\overrightarrow{DB}$$</div>
+    <div class="przyklad"><b>Uwaga</b>\(\overrightarrow{AB}=\overrightarrow{DC}\), ale \(\overrightarrow{CD}=-\overrightarrow{AB}\).</div>
+  </article>
+
+  <article class="karta" tabindex="0">
+    <span class="nr">8</span>
+    <h2>Prostopadłość — iloczyn skalarny</h2>
+    <div class="wzor">$$\vec a\perp\vec b\iff a_x b_x+a_y b_y=0$$</div>
+    <p>„Iksy z iksami, igreki z igrekami” i dodaj. Iloczyn skalarny: \(\vec a\circ\vec b=a_xb_x+a_yb_y=|\vec a|\,|\vec b|\cos\alpha\).</p>
+    <p>Gotowy wektor prostopadły: \([a_x,\ a_y]\perp[-a_y,\ a_x]\).</p>
+    <div class="przyklad"><b>Przykład</b>\([2,3]\) i \([-6,4]\): \(\ 2\cdot(-6)+3\cdot4=0\ \Rightarrow\) prostopadłe</div>
+  </article>
+
+  <article class="karta" tabindex="0">
+    <span class="nr">9</span>
+    <h2>Równoległość — wyznacznik</h2>
+    <div class="wzor">$$\vec a\parallel\vec b\iff a_x b_y-a_y b_x=0$$</div>
+    <div class="wzor">$$\iff\ \vec b=k\cdot\vec a$$</div>
+    <p>Mnożysz „na krzyż” i odejmujesz. \(k>0\) — zwroty zgodne, \(k<0\) — przeciwne.</p>
+    <div class="przyklad"><b>Przykład</b>\([2,-1]\) i \([-4,2]\): \(\ 2\cdot2-(-1)\cdot(-4)=0\ \Rightarrow\) równoległe, \(k=-2\)</div>
+  </article>
+
+  <article class="karta" tabindex="0">
+    <span class="nr">10</span>
+    <h2>Środek odcinka</h2>
+    <div class="wzor">$$S=\left(\frac{x_A+x_B}{2},\ \frac{y_A+y_B}{2}\right)$$</div>
+    <div class="wzor">$$\overrightarrow{AS}=\tfrac12\overrightarrow{AB}$$</div>
+    <div class="przyklad"><b>Przykład</b>\(A(-2,0),\ B(4,6)\): \(\ S=\left(\frac{-2+4}{2},\ \frac{0+6}{2}\right)=(1,\ 3)\)</div>
+  </article>
+
+  <article class="karta" tabindex="0">
+    <span class="nr">11</span>
+    <h2>Wektory w dowodach</h2>
+    <p>\(\overrightarrow{AB}=\overrightarrow{DC}\ \Rightarrow\ ABCD\) jest równoległobokiem</p>
+    <p>\(\overrightarrow{AB}\parallel\overrightarrow{AC}\ \Rightarrow\ A,B,C\) leżą na jednej prostej</p>
+    <p>\(\overrightarrow{AB}\circ\overrightarrow{AC}=0\ \Rightarrow\) kąt przy \(A\) jest prosty</p>
+    <p>\(\overrightarrow{MN}=\tfrac12\overrightarrow{AC}\ \Rightarrow\ MN\parallel AC\) i \(|MN|=\tfrac12|AC|\)</p>
+    <div class="przyklad"><b>Zawsze</b>Oba warunki (⊥ i ∥) dotyczą wektorów niezerowych — sprawdź to przy zadaniach z parametrem.</div>
+  </article>
+
+</div>
+</main>
+
+<div id="tablica" role="dialog" aria-modal="true" aria-label="Tryb tablicy">
+  <div class="pasek">
+    <span class="tytul">Karta wzorów — wektory</span>
+    <button type="button" data-akcja="mniej" title="Mniejsze litery">A−</button>
+    <button type="button" data-akcja="wiecej" title="Większe litery">A+</button>
+    <button type="button" data-akcja="poprz" title="Poprzednia karta (←)">‹ <span class="opis-btn">Poprzednia</span></button>
+    <span class="licznik" aria-live="polite"></span>
+    <button type="button" data-akcja="nast" title="Następna karta (→)"><span class="opis-btn">Następna</span> ›</button>
+    <button type="button" data-akcja="pelny" title="Pełny ekran (F)">⛶</button>
+    <button type="button" data-akcja="zamknij" title="Zamknij (Esc)">✕</button>
+  </div>
+  <div class="scena"></div>
+</div>
+
+<footer>Matematyka techniczna · Wektory · karta wzorów · <a href="powtorka.html">opracowanie całego działu</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  const root = document.documentElement;
+  const karty = [...document.querySelectorAll("#karty .karta")];
+  const tablica = document.getElementById("tablica");
+  const scena = tablica.querySelector(".scena");
+  const licznik = tablica.querySelector(".licznik");
+  let biezaca = 0;
+
+  // Ustawienia widza (tło, wielkość liter) — tylko w tej przeglądarce; bez nich strona działa normalnie.
+  const czytaj = (k, d) => { try { return localStorage.getItem("mt-wzory-" + k) ?? d; } catch (e) { return d; } };
+  const zapisz = (k, v) => { try { localStorage.setItem("mt-wzory-" + k, v); } catch (e) { /* tryb prywatny */ } };
+
+  const ciemny = czytaj("motyw", matchMedia("(prefers-color-scheme: dark)").matches ? "ciemny" : "jasny");
+  if (ciemny === "ciemny") root.dataset.motyw = "ciemny";
+  let skala = parseFloat(czytaj("skala", "1")) || 1;
+  const ustawSkale = (s) => { skala = Math.min(1.8, Math.max(.7, Math.round(s * 10) / 10)); root.style.setProperty("--skala", skala); zapisz("skala", skala); };
+  ustawSkale(skala);
+
+  function pokaz(i) {
+    biezaca = (i + karty.length) % karty.length;
+    scena.innerHTML = "";
+    const k = karty[biezaca].cloneNode(true);   // KaTeX jest już w karcie — kopia nie wymaga renderowania
+    k.removeAttribute("tabindex");
+    scena.appendChild(k);
+    scena.scrollTop = 0;
+    licznik.textContent = (biezaca + 1) + " / " + karty.length;
+  }
+  function otworz(i) { pokaz(i); tablica.classList.add("otwarta"); document.body.style.overflow = "hidden"; tablica.querySelector('[data-akcja="nast"]').focus(); }
+  function zamknij() {
+    tablica.classList.remove("otwarta"); document.body.style.overflow = "";
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    karty[biezaca].focus();
+  }
+  function pelny() {
+    if (!document.fullscreenElement) (tablica.requestFullscreen ? tablica.requestFullscreen() : Promise.reject()).catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  }
+
+  karty.forEach((k, i) => {
+    k.addEventListener("click", () => otworz(i));
+    k.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); otworz(i); } });
+  });
+  document.getElementById("btn-tablica").addEventListener("click", () => otworz(0));
+  document.getElementById("btn-mniej").addEventListener("click", () => ustawSkale(skala - .1));
+  document.getElementById("btn-wiecej").addEventListener("click", () => ustawSkale(skala + .1));
+  document.getElementById("btn-druk").addEventListener("click", () => window.print());
+  document.getElementById("btn-motyw").addEventListener("click", () => {
+    const c = root.dataset.motyw !== "ciemny";
+    if (c) root.dataset.motyw = "ciemny"; else delete root.dataset.motyw;
+    zapisz("motyw", c ? "ciemny" : "jasny");
+  });
+  tablica.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-akcja]");
+    if (!b) return;
+    ({ poprz: () => pokaz(biezaca - 1), nast: () => pokaz(biezaca + 1), zamknij, pelny,
+       mniej: () => ustawSkale(skala - .1), wiecej: () => ustawSkale(skala + .1) })[b.dataset.akcja]();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const otwarta = tablica.classList.contains("otwarta");
+    if (!otwarta) {
+      if (e.key === "t" || e.key === "T") otworz(0);
+      else if (e.key === "+" || e.key === "=") ustawSkale(skala + .1);
+      else if (e.key === "-") ustawSkale(skala - .1);
+      return;
+    }
+    const mapa = {
+      ArrowRight: () => pokaz(biezaca + 1), PageDown: () => pokaz(biezaca + 1), " ": () => pokaz(biezaca + 1),
+      ArrowLeft: () => pokaz(biezaca - 1), PageUp: () => pokaz(biezaca - 1),
+      Home: () => pokaz(0), End: () => pokaz(karty.length - 1),
+      Escape: zamknij, f: pelny, F: pelny, "+": () => ustawSkale(skala + .1), "=": () => ustawSkale(skala + .1), "-": () => ustawSkale(skala - .1)
+    };
+    if (mapa[e.key]) { e.preventDefault(); mapa[e.key](); }
+  });
+  // Esc w pełnym ekranie najpierw zamyka sam pełny ekran — wtedy zostajemy w trybie tablicy.
+  // Przesunięcie palcem na tablicy interaktywnej / telefonie.
+  let x0 = null;
+  scena.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  scena.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 60) pokaz(biezaca + (dx < 0 ? 1 : -1));
+  });
+})();
+</script>
+</body>
+</html>

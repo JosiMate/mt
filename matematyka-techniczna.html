@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wektory – matematyka techniczna</title>
-<meta name="description" content="Matematyka techniczna, dział Wektory: tematy lekcji, opracowanie wymagań, ściąga, próbny sprawdzian i generator zadań.">
+<title>Matematyka techniczna</title>
+<meta name="description" content="Matematyka techniczna: działy Wektory oraz Przekształcanie wyrażeń algebraicznych – tematy lekcji, wymagania, ściągi, próbne sprawdziany i generatory zadań.">
 <style>
   :root{
     --bg:#f7f8fa; --card:#ffffff; --text:#1d2330; --muted:#5b6475; --line:#dde1e8;
@@ -35,6 +35,10 @@
   .tag{display:inline-block;font-size:.75rem;font-weight:700;padding:.05rem .5rem;border-radius:99px;
     background:var(--ok-soft);color:var(--ok);margin-top:.35rem}
   .exam a.card .num{background:var(--warn-soft);color:var(--warn)}
+  div.card{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px dashed var(--line);
+    border-radius:10px;padding:.9rem 1rem;color:var(--muted)}
+  div.card .num{background:var(--line);color:var(--muted)}
+  h2 small{font-weight:400;font-size:.95rem;color:var(--muted)}
   .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin-top:1rem}
   .intro p{margin:.3rem 0}
   footer{padding:1.5rem 1rem;color:var(--muted);font-size:.9rem;text-align:center}
@@ -43,17 +47,18 @@
 <body>
 
 <header><div class="wrap">
-  <p><a href="index.html" style="color:#fff">← Matematyka</a> · Matematyka techniczna</p>
-  <h1>Dział: Wektory</h1>
+  <p><a href="index.html" style="color:#fff">← Matematyka</a></p>
+  <h1>Matematyka techniczna</h1>
   <p>Wybierz temat lekcji albo przejdź do materiałów przed pracą klasową.</p>
 </div></header>
 
 <main>
   <div class="intro">
     <p><strong>Jak korzystać?</strong> Tematy są ułożone w kolejności lekcji. Każdy zawiera teorię, rysunki i przykłady z rozwiązaniami. Przed sprawdzianem zacznij od listy wymagań, a na koniec rozwiąż próbny sprawdzian.</p>
+    <p>Działy: <a href="#wektory">Wektory</a> · <a href="#wyrazenia">Przekształcanie wyrażeń algebraicznych</a> (z zadaniami krok po kroku, polami na wynik ze sprawdzaniem i treningiem).</p>
   </div>
 
-  <h2>Tematy lekcji</h2>
+  <h2 id="wektory">Dział: Wektory</h2>
   <div class="cards">
     <a class="card" href="powtorka.html#pojecie"><span class="num">1</span><span><strong>Pojęcie wektora</strong><span class="d">Wektor zaczepiony i swobodny, kierunek, zwrot, długość, wektor zerowy.</span></span></a>
     <a class="card" href="powtorka.html#rowne"><span class="num">2</span><span><strong>Wektory równe i wektor przeciwny</strong><span class="d">Kiedy wektory są równe, jak wyznaczyć wektor przeciwny.</span></span></a>
@@ -66,7 +71,7 @@
     <a class="card" href="powtorka.html#dowody"><span class="num">9</span><span><strong>Wektory w dowodach</strong><span class="d">Równoległobok, trójkąt prostokątny, odcinek łączący środki boków, romb.</span></span></a>
   </div>
 
-  <h2>Przed pracą klasową</h2>
+  <h2>Wektory – przed pracą klasową</h2>
   <div class="cards exam">
     <a class="card" href="powtorka.html#wymagania"><span class="num">✓</span><span><strong>Wymagania</strong><span class="d">Lista tego, co trzeba umieć, z zaznaczaniem postępu.</span></span></a>
     <a class="card" href="powtorka.html"><span class="num">≡</span><span><strong>Cały dział na jednej stronie</strong><span class="d">Pełne opracowanie – wygodne do powtórki i wydruku.</span></span></a>
@@ -75,8 +80,27 @@
     <a class="card" href="powtorka.html#sprawdzian"><span class="num">?</span><span><strong>Próbny sprawdzian</strong><span class="d">11 zadań z rozwiązaniami.</span></span></a>
     <a class="card" href="powtorka.html#generator"><span class="num">∞</span><span><strong>Generator zadań</strong><span class="d">Losowe zadania z rozwiązaniem – ćwicz ile chcesz.</span></span></a>
   </div>
+
+  <h2 id="wyrazenia">Dział: Przekształcanie wyrażeń algebraicznych <small>· 9 godzin</small></h2>
+  <div class="cards">
+    <a class="card" href="tm-dodawanie-odejmowanie-sum.html"><span class="num">1</span><span><strong>Dodawanie i odejmowanie sum algebraicznych</strong><span class="d">Wyrazy podobne, redukcja, minus przed nawiasem, obwody elementów. · 1 godz.</span><span class="tag">kalkulator krok po kroku</span></span></a>
+    <a class="card" href="tm-mnozenie-sum.html"><span class="num">2</span><span><strong>Mnożenie sum algebraicznych</strong><span class="d">Jednomian razy suma, każdy wyraz przez każdy, pola i objętości. · 1 godz.</span><span class="tag">tabelka iloczynów</span></span></a>
+    <a class="card" href="tm-wzory-skroconego-mnozenia.html"><span class="num">3</span><span><strong>Wzory skróconego mnożenia</strong><span class="d">Kwadrat sumy i różnicy, różnica kwadratów, przekrój rury. · 2 godz.</span><span class="tag">trening ze sprawdzaniem</span></span></a>
+    <a class="card" href="tm-przeksztalcanie-wzorow.html"><span class="num">4</span><span><strong>Przekształcanie wzorów</strong><span class="d">Wyznaczanie jednej ze zmiennych ze wzorów fizycznych i technicznych. · 2 godz.</span><span class="tag">sprawdzarka wzorów</span></span></a>
+    <a class="card" href="tm-wyrazenia-powtorka.html"><span class="num">5</span><span><strong>Powtórzenie wiadomości</strong><span class="d">Wymagania, ściąga, próbny sprawdzian i generator zadań z całego działu. · 1 godz.</span></span></a>
+    <div class="card"><span class="num">6</span><span><strong>Sprawdzian wiadomości</strong><span class="d">1 godz. · Przygotuj się z powtórką z tematu 5.</span></span></div>
+    <div class="card"><span class="num">7</span><span><strong>Poprawa sprawdzianu</strong><span class="d">1 godz.</span></span></div>
+  </div>
+
+  <h2>Przekształcanie wyrażeń – przed sprawdzianem</h2>
+  <div class="cards exam">
+    <a class="card" href="tm-wyrazenia-powtorka.html#wymagania"><span class="num">✓</span><span><strong>Wymagania</strong><span class="d">Lista umiejętności z całego działu z linkami do tematów.</span></span></a>
+    <a class="card" href="tm-wyrazenia-powtorka.html#sciaga"><span class="num">Σ</span><span><strong>Ściąga</strong><span class="d">Reguły działu i tabela wzorów technicznych po przekształceniu.</span></span></a>
+    <a class="card" href="tm-wyrazenia-powtorka.html#sprawdzian"><span class="num">?</span><span><strong>Próbny sprawdzian</strong><span class="d">13 zadań (zamknięte i otwarte) z rozwiązaniami i sprawdzaniem wyniku.</span></span></a>
+    <a class="card" href="tm-wyrazenia-powtorka.html#generator"><span class="num">∞</span><span><strong>Generator zadań</strong><span class="d">Losowe zadania ze wszystkich tematów, ze sprawdzaniem i rozwiązaniem.</span></span></a>
+  </div>
 </main>
 
-<footer>Matematyka techniczna · Wektory · materiały dla uczniów</footer>
+<footer>Matematyka techniczna · materiały dla uczniów</footer>
 </body>
 </html>

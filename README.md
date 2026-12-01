@@ -1,7 +1,8 @@
 # Matematyka – materiały dla uczniów
 
 - `index.html` – **strona główna**: kafelki Matematyka techniczna, Matematyka 4T, Matematyka 1A.
-- `matematyka-techniczna.html` – **matematyka techniczna, dział Wektory**: lista tematów lekcji i materiały przed pracą klasową.
+- `matematyka-techniczna.html` – **matematyka techniczna**: działy Wektory oraz Przekształcanie wyrażeń algebraicznych – listy tematów lekcji i materiały przed sprawdzianami.
+- `tm-*.html` – **matematyka techniczna, dział Przekształcanie wyrażeń algebraicznych**: tematy 1–4 (dodawanie i odejmowanie sum, mnożenie sum, wzory skróconego mnożenia, przekształcanie wzorów technicznych ze sprawdzarką) i `tm-wyrazenia-powtorka.html` (wymagania, ściąga, próbny sprawdzian, generator). Pliki składa skrypt `_materialy-nauczycielskie/narzedzia/mt-1tm/build.py` (silnik stron 1A + `tm.js`, wzory w `wzory.py`) – poprawki najlepiej wprowadzać tam i budować od nowa.
 - `matematyka-4t.html` – **klasa 4T, dział 2. Geometria analityczna**: tematy 1–9 i materiały przed pracą klasową.
 - `4t-*.html` – strony tematów działu (teoria, rysunki, interaktywne narzędzia, zadania z rozwiązaniami, trening ze sprawdzaniem) i `4t-geometria-powtorka.html` (wymagania, ściąga, próbny sprawdzian, generator). Pliki są składane skryptem `_materialy-nauczycielskie/narzedzia/mt-4t/build.py` – poprawki najlepiej wprowadzać tam i budować od nowa.
 - `matematyka-1a.html` – **klasa 1A, dział 2. Język matematyki**: tematy 1–13 i materiały przed pracą klasową.

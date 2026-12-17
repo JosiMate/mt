@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logarytmy – krótkie zadania – matematyka 4T</title>
+<meta name="description" content="Matematyka 4T: 14 krótkich zadań z logarytmów (definicja, działania na logarytmach, równania) ze sprawdzaniem odpowiedzi.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--text:#1d2330;--muted:#5b6475;--line:#dde1e8;--accent:#2563eb;--accent-soft:#e8efff;
+    --ok:#15803d;--ok-soft:#e7f6ec;--bad:#b91c1c;--bad-soft:#fde8e8}
+  @media (prefers-color-scheme: dark){:root{--bg:#12151b;--card:#1b1f27;--text:#e6e9ef;--muted:#9aa3b2;--line:#2c323d;
+    --accent:#7aa2ff;--accent-soft:#1e2a44;--ok:#4ade80;--ok-soft:#163323;--bad:#f87171;--bad-soft:#3a1a1a}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent)}
+  header{background:var(--accent);color:#fff;padding:2rem 1rem}
+  header .wrap,main{max-width:920px;margin:auto}
+  header a{color:#fff}
+  header h1{margin:.3rem 0;font-size:1.9rem;line-height:1.25}
+  header p{margin:.2rem 0;opacity:.92}
+  main{padding:1rem}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.4rem;margin:1.2rem 0}
+  h2{margin-top:0;font-size:1.4rem;border-bottom:2px solid var(--accent-soft);padding-bottom:.3rem}
+  .box{border-left:4px solid var(--accent);background:var(--accent-soft);padding:.6rem 1rem;border-radius:6px;margin:1rem 0}
+  .box p{margin:.3rem 0}
+  .zad{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:center;padding:.6rem 0;border-bottom:1px dashed var(--line)}
+  .zad:last-child{border:0}
+  .zad .n{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem}
+  .zad .t{flex:1 1 220px}
+  .zad input{width:7rem;padding:.35rem .5rem;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)}
+  .zad button{padding:.35rem .8rem;font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;cursor:pointer}
+  .zad .w{flex:1 0 100%;font-size:.93rem;margin-left:2.7rem}
+  .zad.ok input{border-color:var(--ok);background:var(--ok-soft)}
+  .zad.bad input{border-color:var(--bad);background:var(--bad-soft)}
+  .zad.ok .w{color:var(--ok)} .zad.bad .w{color:var(--bad)}
+  .wynik{font-weight:700;font-size:1.1rem}
+  .tip{color:var(--muted);font-size:.93rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p><a href="matematyka-4t.html">← Matematyka 4T</a></p>
+  <h1>Logarytmy – krótkie zadania</h1>
+  <p>14 zadań do rozwiązania w pamięci lub na kartce, z samosprawdzaniem.</p>
+</div></header>
+<main>
+  <section>
+    <h2>Przypomnienie</h2>
+    <div class="box">
+      <p>\(\log_a b = c \iff a^c = b\), gdzie \(a>0,\ a\ne1,\ b>0\)</p>
+      <p>\(\log_a x+\log_a y=\log_a(xy)\), \(\quad \log_a x-\log_a y=\log_a\tfrac{x}{y}\), \(\quad \log_a x^n=n\log_a x\)</p>
+      <p>\(\log_a a=1,\ \log_a 1=0,\ a^{\log_a b}=b\), \(\quad \log x\) oznacza \(\log_{10}x\)</p>
+    </div>
+    <p class="tip">Wpisz liczbę lub ułamek zwykły (np. <b>-2</b>, <b>1/9</b>, <b>0,5</b>) i kliknij „Sprawdź”.</p>
+  </section>
+
+  <section>
+    <h2>Zadania</h2>
+    <div id="lista"></div>
+    <p class="wynik" id="wynik"></p>
+  </section>
+</main>
+
+<script>
+const Z=[
+ ["Oblicz \\(\\log_2 8\\).",3,"\\(2^3=8\\)"],
+ ["Oblicz \\(\\log_3 81\\).",4,"\\(3^4=81\\)"],
+ ["Oblicz \\(\\log_5 \\tfrac1{25}\\).",-2,"\\(5^{-2}=\\tfrac1{25}\\)"],
+ ["Oblicz \\(\\log 1000\\).",3,"\\(10^3=1000\\)"],
+ ["Oblicz \\(\\log_2\\sqrt2\\).",0.5,"\\(2^{1/2}=\\sqrt2\\)"],
+ ["Oblicz \\(\\log_4 8\\).",1.5,"\\(4^{3/2}=8\\)"],
+ ["Oblicz \\(\\log_6 4+\\log_6 9\\).",2,"\\(\\log_6 36=2\\)"],
+ ["Oblicz \\(\\log_3 54-\\log_3 2\\).",3,"\\(\\log_3 27=3\\)"],
+ ["Oblicz \\(\\log 4+\\log 25\\).",2,"\\(\\log 100=2\\)"],
+ ["Oblicz \\(2\\log_3 6-\\log_3 4\\).",2,"\\(\\log_3 36-\\log_3 4=\\log_3 9=2\\)"],
+ ["Oblicz \\(2^{\\log_2 7}\\).",7,"\\(a^{\\log_a b}=b\\)"],
+ ["Oblicz \\(\\log_2 12+\\log_2\\tfrac23\\).",3,"\\(\\log_2 8=3\\)"],
+ ["Rozwiąż: \\(\\log_3 x=-2\\).",1/9,"\\(x=3^{-2}=\\tfrac19\\)"],
+ ["Rozwiąż: \\(\\log_x 64=3\\) (podaj \\(x\\)).",4,"\\(x^3=64\\Rightarrow x=4\\)"]
+];
+const L=document.getElementById('lista'), ok=new Set();
+function wart(s){s=s.trim().replace(',','.').replace(/\s+/g,'');
+  const m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  return m?parseFloat(m[1])/parseFloat(m[2]):(/^-?\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN);}
+Z.forEach((z,i)=>{
+  const d=document.createElement('div');d.className='zad';
+  d.innerHTML=`<span class="n">${i+1}</span><span class="t">${z[0]}</span><input type="text" inputmode="text" autocomplete="off" aria-label="Odpowiedź do zadania ${i+1}"><button type="button">Sprawdź</button><div class="w"></div>`;
+  const inp=d.querySelector('input'),w=d.querySelector('.w');
+  const sprawdz=()=>{const v=wart(inp.value);
+    if(isNaN(v)){d.className='zad';w.textContent='Wpisz liczbę lub ułamek.';return;}
+    if(Math.abs(v-z[1])<1e-9){d.className='zad ok';ok.add(i);w.innerHTML='✓ Dobrze. '+z[2];}
+    else{d.className='zad bad';ok.delete(i);w.textContent='✗ Spróbuj jeszcze raz. Wskazówka: zamień na potęgę z definicji.';}
+    if(window.renderMathInElement)renderMathInElement(w,{delimiters:[{left:'\\(',right:'\\)',display:false}]});
+    document.getElementById('wynik').textContent='Poprawnie: '+ok.size+' / '+Z.length;};
+  d.querySelector('button').onclick=sprawdz;
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')sprawdz();});
+  L.appendChild(d);
+});
+</script>
+</body>
+</html>
